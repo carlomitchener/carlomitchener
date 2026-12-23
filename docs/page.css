@@ -1,0 +1,254 @@
+:root {
+  --sky-ink: #ffffff;
+  --ink: #ffffff;
+  --edge: max(28px, env(safe-area-inset-bottom));
+  color-scheme: dark;
+  background: #000000;
+}
+
+:root[data-state="takeoff"],
+:root[data-state="flight"] {
+  --ink: var(--sky-ink);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #000000;
+  color: var(--ink);
+  font:
+    500 15px/1.4 system-ui,
+    sans-serif;
+  transition: color 1.2s;
+  -webkit-font-smoothing: antialiased;
+}
+
+canvas,
+#still,
+#still svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#lead {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+[data-state="takeoff"] #lead,
+[data-state="landing"] #lead {
+  visibility: visible;
+}
+
+#still {
+  cursor: pointer;
+  will-change: opacity;
+  transition: opacity 0.8s ease-out;
+}
+
+[data-state="takeoff"] #still {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2.2s cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+.fringe {
+  transition: opacity 0.4s;
+}
+
+[data-state="takeoff"] .fringe,
+[data-state="landing"] .fringe {
+  opacity: 0;
+}
+
+[data-state="takeoff"] #still .top,
+[data-state="landing"] #still .top {
+  visibility: hidden;
+}
+
+[data-state="flight"] #still {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#air {
+  cursor: crosshair;
+}
+
+[data-state="still"] #air {
+  visibility: hidden;
+}
+
+header,
+footer,
+nav,
+#fly {
+  position: absolute;
+  transition: opacity 0.8s;
+}
+
+header {
+  left: var(--edge);
+  bottom: var(--edge);
+  pointer-events: none;
+}
+
+h1 {
+  font: inherit;
+  font-weight: 650;
+}
+
+header p,
+footer a,
+nav button {
+  opacity: 0.72;
+}
+
+footer {
+  right: var(--edge);
+  bottom: var(--edge);
+  display: flex;
+  gap: 20px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+a:hover,
+nav button:hover,
+nav button[aria-pressed="true"] {
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+#fly {
+  left: 50%;
+  bottom: calc(var(--edge) - 10px);
+  translate: -50% 0;
+  padding: 10px 20px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4);
+}
+
+#fly:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+nav {
+  left: 50%;
+  bottom: calc(var(--edge) - 8px);
+  translate: -50% 0;
+  display: flex;
+  gap: 28px;
+  white-space: nowrap;
+}
+
+nav div {
+  display: flex;
+}
+
+nav button {
+  padding: 8px 9px;
+}
+
+nav button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+[data-state="still"] nav,
+[data-state="landing"] :is(nav, #fly),
+[data-state="takeoff"] #fly,
+[data-state="flight"] #fly,
+[data-state="flight"][data-quiet] :is(header, footer, nav) {
+  opacity: 0;
+}
+
+[data-state="still"] nav,
+[data-state="landing"] :is(nav, #fly),
+[data-state="takeoff"] #fly,
+[data-state="flight"] #fly {
+  visibility: hidden;
+}
+
+[data-quiet] :is(header, footer, nav) {
+  pointer-events: none;
+}
+
+[data-quiet] :is(nav, footer):has(:focus-visible) {
+  opacity: 1;
+}
+
+@media (max-width: 1080px) {
+  nav {
+    bottom: calc(var(--edge) + 36px);
+  }
+
+  #fly {
+    bottom: calc(var(--edge) + 40px);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --edge: max(20px, env(safe-area-inset-bottom));
+  }
+
+  header {
+    top: max(20px, env(safe-area-inset-top));
+    bottom: auto;
+  }
+
+  footer {
+    left: var(--edge);
+    justify-content: center;
+  }
+
+  #fly {
+    bottom: calc(var(--edge) + 56px);
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    bottom: calc(var(--edge) + 40px);
+  }
+
+  nav button {
+    padding: 11px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
